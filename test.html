@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vocacional</title>
+    <link rel="icon" href="src/assets/images/favicon/logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <link rel="stylesheet" href="src/components/scrollbar/scrollbar.css">
+    <link rel="stylesheet" href="src/styles/test.css">
+</head>
+<body>
+
+    <a href="index.html" class="back-home"><i class="fa-solid fa-house"></i></a>
+
+    <div class="main-layout">
+        <!-- Panel Izquierdo -->
+        <div class="side-panel" id="left-panel">
+            <h3><i class="fas fa-lightbulb"></i> Consejos</h3>
+            <div class="info-item">
+                <h4>Responde con honestidad</h4>
+                <p>No hay respuestas correctas o incorrectas. Responde según tus verdaderos intereses y preferencias.</p>
+            </div>
+            <div class="info-item">
+                <h4>Tómate tu tiempo</h4>
+                <p>Reflexiona sobre cada pregunta. Piensa en situaciones reales donde hayas disfrutado o destacado.</p>
+            </div>
+            <div class="info-item">
+                <h4>Sé auténtico</h4>
+                <p>Responde según lo que realmente te motiva, no según lo que otros esperan de ti.</p>
+            </div>
+            
+            <div class="stats-circle" id="completion-circle">0%</div>
+            <p style="text-align: center; color: #666; font-size: 0.9rem;">Progreso completado</p>
+        </div>
+
+        <!-- Contenedor Principal -->
+        <div class="container">
+            <div class="test-header">
+                <h1>Test Vocacional</h1>
+                <p>Descubre tu carrera ideal respondiendo estas preguntas</p>
+            </div>
+
+            <div id="test-container">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="progress-text" id="progress-text">Pregunta 1 de 20</div>
+
+                <div class="question-card" id="question-card">
+                    <div class="question-number" id="question-number">Pregunta 1</div>
+                    <div class="question-text" id="question-text"></div>
+                    <div class="options-container" id="options-container"></div>
+                </div>
+
+                <div class="navigation">
+                    <button class="nav-btn" id="prev-btn" onclick="previousQuestion()" disabled>Anterior</button>
+                    <button class="nav-btn" id="next-btn" onclick="nextQuestion()" disabled>Siguiente</button>
+                </div>
+            </div>
+
+            <div class="results-container" id="results-container">
+                <!-- Encabezado de resultados mejorado -->
+                <div class="results-header">
+                    <div class="results-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h2 class="result-title" id="result-title"></h2>
+                    <p class="result-subtitle">Tu perfil vocacional</p>
+                    <div class="result-badge" id="result-badge">
+                        <i class="fas fa-star"></i>
+                        <span>Resultado Personalizado</span>
+                    </div>
+                </div>
+
+                <!-- Descripción mejorada -->
+                <div class="result-description-card">
+                    <div class="description-header">
+                        <i class="fas fa-user-circle"></i>
+                        <h3>Acerca de tu perfil</h3>
+                    </div>
+                    <p class="result-description" id="result-description"></p>
+                </div>
+                
+                <!-- Estadísticas visuales mejoradas -->
+                <div class="result-stats-section">
+                    <div class="stats-header">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Distribución de tus intereses</h3>
+                        <p>Análisis detallado de tu afinidad con cada área</p>
+                    </div>
+                    <div class="result-stats" id="result-stats"></div>
+                </div>
+                
+                <!-- Carreras sugeridas mejoradas -->
+                <div class="career-section">
+                    <div class="career-header">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Carreras recomendadas para ti</h3>
+                        <p class="career-subtitle">Haz clic en cualquier carrera para ver información detallada</p>
+                    </div>
+                    <div class="career-grid" id="career-list"></div>
+                </div>
+                
+                <!-- Recomendaciones mejoradas -->
+                <div class="recommendations" id="recommendations">
+                    <div class="recommendations-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Recomendaciones personalizadas</h3>
+                        <p>Pasos sugeridos para tu desarrollo profesional</p>
+                    </div>
+                    <div class="recommendations-grid" id="recommendation-list"></div>
+                </div>
+                
+                <!-- Botones de acción mejorados -->
+                <div class="action-buttons">
+                    <button class="action-btn secondary" onclick="restartTest()">
+                        <i class="fas fa-redo"></i>
+                        Realizar Test Nuevamente
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Derecho - 8 perfiles -->
+        <div class="side-panel" id="right-panel">
+            <h3><i class="fas fa-chart-bar"></i> Tu Progreso</h3>
+            
+            <div class="category-scroll-container" id="category-progress">
+                <!-- Ciencias de la Salud -->
+                <div class="category-indicator">
+                    <div class="category-name">
+                        <i class="fas fa-heartbeat" style="color: #e74c3c;"></i>
+                        <span>Ciencias de la Salud</span>
+                    </div>
+                    <div class="category-bar-container">
+                        <div class="category-bar">
+                            <div class="category-fill" id="ciencias_salud-fill"></div>
+                        </div>
+                        <div class="category-count" id="ciencias_salud-count">0</div>
+                    </div>
+                </div>
+                
+                <!-- STEM-Técnico -->
+                <div class="category-indicator">
+                    <div class="category-name">
+                        <i class="fas fa-microchip" style="color: #3498db;"></i>
+                        <span>STEM-Técnico</span>
+                    </div>
+                    <div class="category-bar-container">
+                        <div class="category-bar">
+                            <div class="category-fill" id="stem_tecnico-fill"></div>
+                        </div>
+                        <div class="category-count" id="stem_tecnico-count">0</div>
+                    </div>
+                </div>
+                
+                <!-- Investigación Científica -->
+                <div class="category-indicator">
+                    <div class="category-name">
+                        <i class="fas fa-flask" style="color: #9b59b6;"></i>
+                        <span>Investigación Científica</span>
+                    </div>
+                    <div class="category-bar-container">
+                        <div class="category-bar">
+                            <div class="category-fill" id="investigacion_cientifica-fill"></div>
+                        </div>
+                        <div class="category-count" id="investigacion_cientifica-count">0</div>
+                    </div>
+                </div>
+                
+                <!-- Creativo-Artístico -->
+                <div class="category-indicator">
+                    <div class="category-name">
+                        <i class="fas fa-palette" style="color: #e67e22;"></i>
+                        <span>Creativo-Artístico</span>
+                    </div>
+                    <div class="category-bar-container">
+                        <div class="category-bar">
+                            <div class="category-fill" id="creativo_artistico-fill"></div>
+                        </div>
+                        <div class="category-count" id="creativo_artistico-count">0</div>
+                    </div>
+                </div>
+                
+                <!-- Comunicación y Medios -->
+                <div class="category-indicator">
+                    <div class="category-name">
+                        <i class="fas fa-film" style="color: #f1c40f;"></i>
+                        <span>Comunicación y Medios</span>
+                    </div>
+                    <div class="category-bar-container">
+                        <div class="category-bar">
+                            <div class="category-fill" id="comunicacion_medios-fill"></div>
+                        </div>
+                        <div class="category-count" id="comunicacion_medios-count">0</div>
+                    </div>
+                </div>
+                
+                <!-- Socio-Humanístico -->
+                <div class="category-indicator">
+                    <div class="category-name">
+                        <i class="fas fa-hands-helping" style="color: #2ecc71;"></i>
+                        <span>Socio-Humanístico</span>
+                    </div>
+                    <div class="category-bar-container">
+                        <div class="category-bar">
+                            <div class="category-fill" id="socio_humanistico-fill"></div>
+                        </div>
+                        <div class="category-count" id="socio_humanistico-count">0</div>
+                    </div>
+                </div>
+                
+                <!-- Empresarial-Económico -->
+                <div class="category-indicator">
+                    <div class="category-name">
+                        <i class="fas fa-chart-line" style="color: #34495e;"></i>
+                        <span>Empresarial-Económico</span>
+                    </div>
+                    <div class="category-bar-container">
+                        <div class="category-bar">
+                            <div class="category-fill" id="empresarial_economico-fill"></div>
+                        </div>
+                        <div class="category-count" id="empresarial_economico-count">0</div>
+                    </div>
+                </div>
+                
+                <!-- Gestión de Servicios -->
+                <div class="category-indicator">
+                    <div class="category-name">
+                        <i class="fas fa-concierge-bell" style="color: #16a085;"></i>
+                        <span>Gestión de Servicios</span>
+                    </div>
+                    <div class="category-bar-container">
+                        <div class="category-bar">
+                            <div class="category-fill" id="gestion_servicios-fill"></div>
+                        </div>
+                        <div class="category-count" id="gestion_servicios-count">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <h3><i class="fas fa-info-circle"></i> ¿Sabías que?</h3>
+                <div class="info-item" id="fun-fact">
+                    <p>El test vocacional te ayuda a identificar patrones en tus intereses y habilidades naturales.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/test/questions.js"></script>
+    <script src="src/test/careerProfiles.js"></script>
+    <script src="src/scripts/generatePDF.js"></script>
+    <script src="src/scripts/careerNavigation.js"></script>
+    <script src="src/scripts/test.js"></script>
+
+</body>
+</html>

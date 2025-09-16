@@ -1,0 +1,571 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Container */
+.career-detail-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Navigation */
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #710137;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: rgba(113, 1, 55, 0.05);
+    border: 2px solid transparent;
+}
+
+.back-button:hover {
+    background: rgba(113, 1, 55, 0.1);
+    border-color: #710137;
+    transform: translateX(-5px);
+}
+
+/* Header */
+.career-header {
+    background: linear-gradient(135deg, #710137, #5e1d3e);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 40px rgba(113, 1, 55, 0.3);
+    position: relative;
+}
+
+.career-header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.career-header .subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+.career-header .description {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* PDF Download Button */
+.pdf-download-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.pdf-download-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: scale(1.05);
+}
+
+.pdf-download-btn:active {
+    transform: scale(0.95);
+}
+
+/* Quick Info Section */
+.quick-info-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.quick-info-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-left: 5px solid #710137;
+}
+
+.quick-info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.quick-info-card h3 {
+    color: #710137;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+}
+
+.quick-info-card h3 i {
+    font-size: 1.1rem;
+}
+
+/* Duration Info */
+.duration-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #710137;
+    margin-bottom: 15px;
+}
+
+.career-path-stages {
+    list-style: none;
+}
+
+.career-path-stages li {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    margin: 8px 0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border-left: 4px solid #710137;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.career-path-stages li:hover {
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    transform: translateX(5px);
+}
+
+/* Salary Info */
+.salary-info {
+    text-align: left;
+}
+
+.salary-range {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    margin: 8px 0;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 8px;
+    font-weight: 600;
+    color: #710137;
+    font-size: 1rem;
+}
+
+.salary-amount {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.salary-note {
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(113, 1, 55, 0.05);
+    border-radius: 6px;
+}
+
+/* Related Careers */
+.related-careers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.career-tag {
+    background: linear-gradient(135deg, #710137, #5e1d3e);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    font-weight: 500;
+}
+
+.career-tag:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 20px rgba(113, 1, 55, 0.3);
+}
+
+/* Main Content Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+    color: #710137;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.card h2 i {
+    font-size: 1.2rem;
+}
+
+.full-width-card {
+    grid-column: 1 / -1;
+}
+
+/* Work Areas */
+.work-areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.work-area {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.work-area:hover {
+    border-color: #710137;
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    transform: translateY(-5px);
+}
+
+.work-area i {
+    font-size: 2.5rem;
+    color: #710137;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.work-area h4 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.work-area p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Skills Section */
+.skill-item {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.skill-item:hover {
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    transform: translateX(5px);
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.skill-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 1rem;
+}
+
+.skill-percentage {
+    color: #710137;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(113, 1, 55, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #710137, #5e1d3e);
+    border-radius: 5px;
+    transition: width 1.5s ease-out;
+    box-shadow: 0 2px 8px rgba(113, 1, 55, 0.3);
+}
+
+.skill-description {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Emotional Profile */
+.traits-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.trait-item {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 18px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    border-left: 4px solid #710137;
+}
+
+.trait-item:hover {
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    transform: translateX(5px);
+}
+
+.trait-item i {
+    color: #710137;
+    font-size: 1.2rem;
+}
+
+.trait-item span {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Curiosity Card */
+.curiosity-card {
+    background: linear-gradient(135deg, #710137, #5e1d3e);
+    color: white;
+    text-align: center;
+    padding: 40px;
+    border-radius: 20px;
+    margin: 30px 0;
+    box-shadow: 0 15px 40px rgba(113, 1, 55, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.curiosity-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: float 6s ease-in-out infinite;
+}
+
+.curiosity-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.curiosity-card p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+}
+
+/* PDF Loading Overlay */
+.pdf-loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.3s ease;
+}
+
+.pdf-loading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #710137;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+.loading-content p {
+    color: #710137;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+    50% { transform: translate(-50%, -50%) rotate(180deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .career-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .pdf-download-btn {
+        position: static;
+        margin: 20px auto 0;
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 768px) {
+    .career-detail-container {
+        padding: 15px;
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .work-areas-grid,
+    .traits-list,
+    .quick-info-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .career-header {
+        padding: 30px 20px;
+    }
+    
+    .career-header h1 {
+        font-size: 2rem;
+    }
+    
+    .quick-info-card,
+    .card {
+        padding: 20px;
+    }
+    
+    .related-careers-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .career-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .career-header .subtitle {
+        font-size: 1rem;
+    }
+    
+    .career-header .description {
+        font-size: 1rem;
+    }
+    
+    .quick-info-card {
+        min-width: unset;
+    }
+}

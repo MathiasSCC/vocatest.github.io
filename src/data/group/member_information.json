@@ -1,0 +1,61 @@
+{
+  "teamMembers": [
+    {
+      "id": 1,
+      "name": "Mathias Contreras",
+      "role": "Líder de equipo",
+      "image": "src/assets/images/team/mathias_contreras.jpg",
+      "description": "Liderar este equipo extraordinario es mi mayor motivación. Juntos estamos construyendo puentes hacia el futuro profesional de miles de jóvenes.",
+      "email": "contrerascamachomathias09@gmail.com",
+      "instagram": "https://www.instagram.com/msebca/",
+      "phone": "+51 954 589 340"
+    },
+    {
+      "id": 2,
+      "name": "Leonardo Camacho",
+      "role": "Especialista en UX/UI",
+      "image": "src/assets/images/team/leonardo_camacho.jpg",
+      "description": "El diseño no es solo lo que se ve, es cómo funciona. Mi objetivo es crear interfaces intuitivas que hagan que descubrir tu vocación sea una experiencia memorable.",
+      "email": "leonardo.camacho@email.com",
+      "instagram": "",
+      "phone": "+51 999 123 456"
+    },
+    {
+      "id": 3,
+      "name": "Franck Huaman",
+      "role": "Analista de datos",
+      "image": "src/assets/images/team/franck_huaman.jpg",
+      "description": "Me apasiona transformar datos en conocimiento útil. Mi trabajo es identificar patrones que nos permitan entender mejor las decisiones vocacionales de los estudiantes.",
+      "email": "franck.huaman@email.com",
+      "instagram": "",
+      "phone": "+51 999 987 654"
+    },
+    {
+      "id": 4,
+      "name": "Luciana Alfaro",
+      "role": "Analista de datos",
+      "image": "src/assets/images/team/luciana_alfaro.jpg",
+      "description": "Analizo los resultados del test para detectar tendencias y mejorar continuamente nuestras recomendaciones. Cada dato representa una oportunidad para orientar mejor a nuestros usuarios.",
+      "email": "luciana.alfaro@email.com",
+      "instagram": "",
+      "phone": "+51 999 444 888"
+    },
+    {
+      "id": 5,
+      "name": "Darana Ramírez",
+      "role": "Analista de datos",
+      "image": "src/assets/images/team/dayana_ramirez.jpg",
+      "description": "Mi enfoque está en garantizar que los datos que usamos sean precisos, relevantes y éticos. Busco que cada recomendación del test esté respaldada por evidencia real.",
+      "email": "diego.ramirez@email.com",
+      "instagram": "",
+      "phone": "+51 999 333 222"
+    }
+  ],
+  "statistics": {
+    "totalMembers": 5,
+    "dedication": "100%",
+    "commonGoal": 1,
+    "projectsCompleted": 12,
+    "studentsHelped": 500
+  }
+}
